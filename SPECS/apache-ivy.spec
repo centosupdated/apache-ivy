@@ -1,6 +1,6 @@
 Name:           apache-ivy
 Version:        2.3.0
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        Java-based dependency manager
 
 Group:          Development/Tools
@@ -52,7 +52,6 @@ do
 done
 rm -fr src/java/org/apache/ivy/plugins/signer/bouncycastle
 
-%build
 # Remove prebuilt documentation
 rm -rf doc build/doc
 
@@ -63,6 +62,7 @@ rm -rf src/java/org/apache/ivy/plugins/repository/vfs \
 sed '/vfs.*=.*org.apache.ivy.plugins.resolver.VfsResolver/d' -i \
         src/java/org/apache/ivy/core/settings/typedef.properties
 
+%build
 # Craft class path
 mkdir -p lib
 build-jar-repository lib ant jakarta-commons-httpclient jakarta-oro jsch 
@@ -90,9 +90,17 @@ echo "ivy" > $RPM_BUILD_ROOT%{_sysconfdir}/ant.d/%{name}
 
 %files javadoc
 %{_javadocdir}/*
-%doc LICENSE
+%doc LICENSE NOTICE
 
 %changelog
+* Thu Jan 02 2014 Michal Srb <msrb@redhat.com> - 2.3.0-4
+- Remove prebuilt documentation in %%prep
+- Install NOTICE file with javadoc subpackage
+- Resolves: rhbz#854311
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.3.0-3
+- Mass rebuild 2013-12-27
+
 * Fri Jun 28 2013 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.3.0-2
 - Rebuild to regenerate API documentation
 - Resolves: CVE-2013-1571
